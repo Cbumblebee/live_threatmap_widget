@@ -1,0 +1,43 @@
+conky.config = {
+    -- Change 'override' to 'desktop'
+    -- On Wayland, 'desktop' tells the shell to pin it behind other windows
+    own_window = true,
+    own_window_type = 'desktop',
+
+    -- Transparency and Background
+    own_window_transparent = false,
+    own_window_argb_visual = true,
+    own_window_argb_value = 180,     -- This gives you that nice dark tint
+    own_window_colour = '1a1a1a',    -- Subtle dark background color
+
+    -- Crucial hints for Wayland
+    -- 'below' is the magic word to stop it from hovering over windows
+    own_window_hints = 'undecorated,below,sticky,skip_taskbar,skip_pager',
+
+    -- Identifying the window (helps Pop Shell ignore it)
+    own_window_class = 'Conky',
+    own_window_title = 'threatmap_widget',
+
+    -- Positioning and Visuals
+    alignment = 'top_right',
+    gap_x = 50,
+    gap_y = 50,
+    double_buffer = true,
+    update_interval = 2.0,
+    use_xft = true,
+    font = 'DejaVu Sans:size=10',
+}
+
+conky.text = [[
+-- this is lua languagy for conky
+-- draws a horizontal rule (=line) that is 2px thick
+${color grey}SYSTEM ${hr 2}
+--align right and nodename=computer's hostname
+Host:$alignr $nodename
+--uptime=shows how long computer ran since last boot
+Uptime:$alignr $uptime
+-- Here is where we call our python script!
+-- exec tells conky to run shell cmd, p stands for parse
+${execp python3 selfmade_widget_try.py}
+${hr 2}
+]]

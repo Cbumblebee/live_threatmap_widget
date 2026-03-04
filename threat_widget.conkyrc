@@ -1,0 +1,39 @@
+conky.config = {
+    -- Change 'override' to 'desktop'
+    -- On Wayland, 'desktop' tells the shell to pin it behind other windows
+    own_window = true,
+    own_window_type = 'desktop',
+
+    -- Transparency and Background
+    own_window_transparent = false,
+    own_window_argb_visual = true,
+    own_window_argb_value = 180,     -- This gives you that nice dark tint
+    own_window_colour = '1a1a1a',    -- Subtle dark background color
+
+    -- Crucial hints for Wayland
+    -- 'below' is the magic word to stop it from hovering over windows
+    own_window_hints = 'undecorated,below,sticky,skip_taskbar,skip_pager',
+
+    -- Identifying the window (helps Pop Shell ignore it)
+    own_window_class = 'Conky',
+    own_window_title = 'threatmap_widget',
+
+    -- Positioning and Visuals
+    alignment = 'top_right',
+    minimum_width = 500,
+    minimum_height = 400, -- Give it plenty of vertical room
+    -- Increase the gap from the edge if it's too squashed
+    gap_x = 30,
+    gap_y = 50,
+    double_buffer = true,
+    use_xft = true,
+    font = 'DejaVu Sans:size=10',
+    update_interval = 2.0, -- Refresh the widget every 2 seconds
+}
+
+conky.text = [[
+${font sans-serif:bold:size=12}GLOBAL THREAT MAP${font}
+${hr}
+${execi 600 python3 threat_fetch.py}
+${image attack_map.png -p 0,0 -s 480x240}
+]]
