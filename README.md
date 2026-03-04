@@ -3,7 +3,6 @@ Displaying a live world view of current hacking attacks on the home screen using
 Also, there is a possibility to make an interactive map, which has been plotted, instead of a widget.
 note that for this project I specifically configured the widget for pop os, which uses wayland. Widget configurations may differ for each os.
 
-
 ## requirements
 conky
 
